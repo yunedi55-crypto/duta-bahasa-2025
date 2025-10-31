@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lomba Duta Bahasa - SMA Kristen Sunodia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #8B0000;
+        }
+
+        .header h1 {
+            color: #8B0000;
+            font-size: 22px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .header h2 {
+            color: #00008B;
+            font-size: 26px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .header h3 {
+            color: #8B0000;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .link-button {
+            display: block;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            text-decoration: none;
+            padding: 18px 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+
+        .link-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+            background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);
+        }
+
+        .info-box {
+            background: #FFF5F5;
+            border-left: 4px solid #8B0000;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .info-box strong {
+            color: #8B0000;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            color: #8B0000;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 20px;
+        }
+
+        .close:hover {
+            color: #DC143C;
+        }
+
+        .modal h2 {
+            color: #8B0000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #DC143C;
+        }
+
+        .modal-content p, .modal-content ul {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .modal-content ul {
+            padding-left: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #8B0000;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #DC143C;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #8B0000;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        .chat-container {
+            background: #FFF5F5;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .chat-message {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #8B0000;
+        }
+
+        .chat-message.admin {
+            background: #8B0000;
+            color: white;
+            border-left: 4px solid white;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-container input {
+            flex: 1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #8B0000;
+            color: #8B0000;
+            font-weight: 600;
+        }
+
+        .participants-list {
+            background: #FFF5F5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .participant-item {
+            background: white;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border-left: 4px solid #DC143C;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lomba Apresiasi Bulan Bahasa</h1>
+            <h1>& Hari Sumpah Pemuda</h1>
+            <h2>SMA Kristen Sunodia Samarinda</h2>
+            <h3>LOMBA DUTA BAHASA</h3>
+        </div>
+
+        <button class="link-button" onclick="openModal('picModal')">
+            📞 PIC Lomba & Narahubung
+        </button>
+
+        <a href="https://drive.google.com/drive/folders/1d0diMht6J0U30F3cHiE3bmTBPP4cNTZJ" target="_blank" class="link-button">
+            ℹ️ Informasi Umum
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1QQTfSKqjWR_ZmCY55sqOoa5RNRoXRC_k" target="_blank" class="link-button">
+            📋 Ketentuan Lomba
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1oCUKZcGMLORwktBj9DCdFbmRJd8a_VuT" target="_blank" class="link-button">
+            📝 Rubrik Penilaian Naskah Makalah
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1e7JiCL9beftoBYyFg7k3e-WUMFshF5JJ" target="_blank" class="link-button">
+            🎤 Rubrik Penilaian Presentasi
+        </a>
+
+        <button class="link-button" onclick="openModal('qnaModal')">
+            💬 QnA
+        </button>
+
+        <button class="link-button" onclick="openModal('inputModal')">
+            ✍️ Input Nama Perwakilan Kelas
+        </button>
+
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdzbjNVvUOdlQQwpHqqkpwKW1WitckRznvfoOKqHCGOAKigow/viewform?usp=header" target="_blank" class="link-button">
+            📝 Isi Google Form Perwakilan Kelas
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1yk9xkmeflFoOQR6bvJU-hVAx01nMF8B0" target="_blank" class="link-button">
+            📤 Upload Naskah Makalah
+        </a>
+
+        <div class="footer">
+            Copyright © Panitia 2025
+        </div>
+    </div>
+
+    <!-- PIC Modal -->
+    <div id="picModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('picModal')">&times;</span>
+            <h2>PIC Lomba & Narahubung</h2>
+            <div class="info-box">
+                <strong>Penanggung Jawab:</strong><br>
+                Nama: Yunedi<br>
+                No. Kontak: <a href="https://wa.me/6285347042022" style="color: #8B0000;">085347042022</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Umum Modal -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('infoModal')">&times;</span>
+            <h2>Informasi Umum Lomba</h2>
+            <p><strong>Nama Kegiatan:</strong> Lomba Duta Bahasa SMA Kristen Sunodia Samarinda 2025</p>
+            <p><strong>Tema:</strong><br><em>Aksara Mulia, Hati Bercahaya: Membentuk Karakter Berbasis Bahasa dan Spiritualitas</em></p>
+            <p><strong>Tujuan Kegiatan:</strong></p>
+            <ul>
+                <li>Menumbuhkan kesadaran pentingnya penggunaan bahasa yang beretika dan membangun karakter.</li>
+                <li>Mengembangkan kemampuan literasi, berpikir kritis, dan komunikasi efektif siswa.</li>
+                <li>Mengintegrasikan nilai spiritualitas Kristen dalam berbahasa dan berkomunikasi.</li>
+                <li>Menemukan Duta Bahasa yang mampu menjadi teladan dalam tutur, perilaku, dan iman.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Ketentuan Modal -->
+    <div id="ketentuanModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ketentuanModal')">&times;</span>
+            <h2>Ketentuan Lomba</h2>
+            
+            <h3 style="color: #8B0000; margin-top: 20px;">I. Ketentuan Umum Lomba</h3>
+            
+            <p><strong>Peserta:</strong><br>
+            Peserta adalah murid aktif dan setiap kelas diwakili 2 (dua) orang murid, masing-masing laki-laki dan perempuan.</p>
+            
+            <p><strong>Bentuk Kegiatan:</strong><br>
+            Lomba dilaksanakan dalam dua tahap:</p>
+            <ul>
+                <li><strong>Tahap I - Penulisan Makalah:</strong> Peserta menulis makalah sesuai topik yang dipilih dan dikumpulkan sesuai tenggat waktu.</li>
+                <li><strong>Tahap II - Presentasi Makalah:</strong> Peserta yang lolos seleksi tahap I akan mempresentasikan isi makalah di hadapan dewan juri. <em>Durasi waktu presentasi 10 menit.</em></li>
+            </ul>
+            
+            <p><strong>Waktu Pelaksanaan:</strong></p>
+            <ul>
+                <li>Batas Akhir Pengumpulan Makalah: <strong>15 Oktober 2025 (Pukul 24:00 WITA)</strong></li>
+                <li>Presentasi Final (durasi 10 menit): di kisaran tanggal <strong>20, 21 atau 22 Oktober 2025</strong></li>
+            </ul>
+            
+            <p><strong>Tempat Kegiatan:</strong></p>
+            <ul>
+                <li><strong>Tahap I:</strong> di tempat masing-masing</li>
+                <li><strong>Tahap II:</strong> di Aula Yerusalem</li>
+            </ul>
+            
+            <h3 style="color: #8B0000; margin-top: 20px;">II. Ketentuan Khusus Lomba</h3>
+            
+            <p><strong>Pilihan Topik/Judul Makalah:</strong></p>
+            <ol>
+                <li>Bahasa yang Menyembuhkan: Peran Komunikasi Positif dalam Pembentukan Karakter murid Kristen</li>
+                <li>Spiritualitas dan Literasi: Sinergi Bahasa dan Iman dalam Dunia Pendidikan Modern</li>
+                <li>Aksara dan Iman: Bahasa sebagai Cermin Nilai Kristiani dalam Kehidupan Remaja</li>
+                <li>Etika Berbahasa di Era Digital: Menyuarakan Kasih dan Integritas di Media Sosial</li>
+                <li>Bahasa Kasih: Menghadirkan Damai Melalui Tutur Kata dan Perbuatan</li>
+                <li>Kebijaksanaan dalam Bahasa: Menggali Nilai Spiritual dari Ungkapan dan Sastra Nusantara</li>
+                <li>Komunikasi yang Membangun Iman: Menguatkan Komunitas Sekolah melalui Bahasa yang Menginspirasi</li>
+                <li>Bahasa dan Spiritualitas sebagai Pilar Karakter Pemimpin Muda Kristen</li>
+                <li>Menulis dengan Hati Bercahaya: Refleksi Spiritualitas dalam Karya Tulis Remaja</li>
+                <li>Bahasa sebagai Media Panggilan Hidup: Dari Kata Menjadi Kesaksian Iman</li>
+            </ol>
+            
+            <p><strong>Persyaratan Penulisan:</strong></p>
+            <ul>
+                <li>Peserta wajib menulis makalah berdasarkan tema lomba dan topik/judul yang dipilih</li>
+                <li>Makalah disusun secara individu dengan Bahasa Indonesia yang baik dan benar (sesuai PUEBI)</li>
+                <li>Makalah diketik di kertas ukuran A4, font Times New Roman 12 pt, spasi 1.5, margin top-left-bottom-right (4-4-3-3 dalam cm)</li>
+                <li>File (softcopy) dikumpulkan (upload) dalam format PDF dengan nama file: <strong>NamaLengkap_Kelas.pdf</strong></li>
+                <li>Peserta wajib mencantumkan sumber referensi dari buku, artikel ilmiah, jurnal, atau situs kredibel</li>
+            </ul>
+            
+            <h3 style="color: #8B0000; margin-top: 20px;">III. Kerangka Makalah</h3>
+            <ul>
+                <li><strong>A. Halaman Judul</strong></li>
+                <li><strong>B. Kata Pengantar</strong> (ucapan syukur, latar belakang, tujuan, harapan)</li>
+                <li><strong>C. Daftar Isi</strong></li>
+                <li><strong>D. BAB I - Pendahuluan</strong> (Latar Belakang, Rumusan Masalah, Tujuan, Manfaat)</li>
+                <li><strong>E. BAB II - Kajian Teoretis dan Landasan Konseptual</strong></li>
+                <li><strong>F. BAB III - Pembahasan</strong> (Analisis, Implementasi, Inovasi/Solusi)</li>
+                <li><strong>G. BAB IV - Penutup</strong> (Kesimpulan, Saran)</li>
+                <li><strong>H. Daftar Pustaka</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Rubrik Makalah Modal -->
+    <div id="rubrikMakalahModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('rubrikMakalahModal')">&times;</span>
+            <h2>Rubrik Penilaian Naskah Makalah</h2>
+            
+            <p><strong>Formula Penilaian:</strong> (Total Skor Diperoleh / 25) × 100</p>
+            <p><strong>Skala Penilaian:</strong> 1 = Sangat Kurang, 2 = Kurang, 3 = Cukup, 4 = Baik, 5 = Sangat Baik</p>
+            
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                    <tr style="background: #8B0000; color: white;">
+                        <th style="padding: 12px; border: 1px solid #ddd;">No</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Aspek Penilaian</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Skor Maks</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">1</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Relevansi terhadap Tema</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">2</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Orisinalitas dan Kreativitas Gagasan</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">3</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Struktur dan Sistematika Penulisan</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Kualitas Analisis dan Argumentasi</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Tata Bahasa dan Kerapian Penulisan</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr style="background: #FFF5F5; font-weight: bold;">
+                        <td colspan="2" style="padding: 10px; border: 1px solid #ddd;">Total Skor Maksimum</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">25</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rubrik Presentasi Modal -->
+    <div id="rubrikPresentasiModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('rubrikPresentasiModal')">&times;</span>
+            <h2>Rubrik Penilaian Presentasi</h2>
+            
+            <p><strong>Formula Penilaian:</strong> (Total Skor Diperoleh / 25) × 100</p>
+            <p><strong>Skala Penilaian:</strong> 1 = Sangat Kurang, 2 = Kurang, 3 = Cukup, 4 = Baik, 5 = Sangat Baik</p>
+            
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                    <tr style="background: #8B0000; color: white;">
+                        <th style="padding: 12px; border: 1px solid #ddd;">No</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Aspek Penilaian</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Skor Maks</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">1</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Penguasaan Materi</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">2</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Penyampaian dan Penggunaan Bahasa</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">3</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Kepercayaan Diri dan Sikap</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">4</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Media dan Visualisasi Presentasi</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">Ketepatan Waktu (Waktu Presentasi 10 menit)</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                    </tr>
+                    <tr style="background: #FFF5F5; font-weight: bold;">
+                        <td colspan="2" style="padding: 10px; border: 1px solid #ddd;">Total Skor Maksimum</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">25</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- QnA Modal -->
+    <div id="qnaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('qnaModal')">&times;</span>
+            <h2>Tanya Jawab (QnA)</h2>
+            
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-message admin">
+                    <strong>Admin:</strong> Selamat datang! Silakan ajukan pertanyaan Anda tentang Lomba Duta Bahasa.
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ketik pertanyaan Anda..." onkeypress="handleChatEnter(event)">
+                <button class="submit-btn" onclick="sendMessage()">Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input Perwakilan Modal -->
+    <div id="inputModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('inputModal')">&times;</span>
+            <h2>Input Nama Perwakilan Kelas</h2>
+            
+            <form id="participantForm" onsubmit="submitParticipants(event)">
+                <div class="form-group">
+                    <label for="kelasSelect">Pilih Kelas:</label>
+                    <select id="kelasSelect" required>
+                        <option value="">-- Pilih Kelas --</option>
+                        <option value="X.1">X.1</option>
+                        <option value="X.2">X.2</option>
+                        <option value="X.3">X.3</option>
+                        <option value="XI.1">XI.1</option>
+                        <option value="XI.2">XI.2</option>
+                        <option value="XI.3">XI.3</option>
+                        <option value="XII.1">XII.1</option>
+                        <option value="XII.2">XII.2</option>
+                        <option value="XII.3">XII.3</option>
+                        <option value="XII.4">XII.4</option>
+                        <option value="XII.5">XII.5</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="peserta1">Nama Peserta 1 (Laki-laki):</label>
+                    <input type="text" id="peserta1" required placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label for="peserta2">Nama Peserta 2 (Perempuan):</label>
+                    <input type="text" id="peserta2" required placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <button type="submit" class="submit-btn">Simpan Data</button>
+            </form>
+            
+            <div id="successMessage" style="display: none;" class="success-message">
+                Data berhasil disimpan!
+            </div>
+            
+            <div class="participants-list" id="participantsList">
+                <h3 style="color: #8B0000; margin-bottom: 15px;">Daftar Peserta Terdaftar:</h3>
+                <div id="participantsData"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            if (modalId === 'inputModal') {
+                displayParticipants();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Chat functions
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatContainer = document.getElementById('chatContainer');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'chat-message';
+                messageDiv.innerHTML = `<strong>Pengunjung:</strong> ${message}`;
+                chatContainer.appendChild(messageDiv);
+                
+                input.value = '';
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // Auto response
+                setTimeout(() => {
+                    const responseDiv = document.createElement('div');
+                    responseDiv.className = 'chat-message admin';
+                    responseDiv.innerHTML = `<strong>Admin:</strong> Terima kasih atas pertanyaan Anda. Admin akan segera merespons. Untuk informasi lebih lanjut, hubungi Yunedi di 085347042022.`;
+                    chatContainer.appendChild(responseDiv);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        function handleChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Participant functions
+        let participants = {};
+
+        function submitParticipants(event) {
+            event.preventDefault();
+            
+            const kelas = document.getElementById('kelasSelect').value;
+            const peserta1 = document.getElementById('peserta1').value;
+            const peserta2 = document.getElementById('peserta2').value;
+            
+            participants[kelas] = {
+                peserta1: peserta1,
+                peserta2: peserta2
+            };
+            
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('participantForm').reset();
+            displayParticipants();
+            
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+        }
+
+        function displayParticipants() {
+            const participantsData = document.getElementById('participantsData');
+            
+            if (Object.keys(participants).length === 0) {
+                participantsData.innerHTML = '<p style="color: #666; font-style: italic;">Belum ada peserta terdaftar.</p>';
+                return;
+            }
+            
+            let html = '';
+            for (let kelas in participants) {
+                html += `
+                    <div class="participant-item">
+                        <strong style="color: #8B0000;">Kelas ${kelas}</strong><br>
+                        <span>1. ${participants[kelas].peserta1} (Laki-laki)</span><br>
+                        <span>2. ${participants[kelas].peserta2} (Perempuan)</span>
+                    </div>
+                `;
+            }
+            participantsData.innerHTML = html;
+        }
+    </script>
